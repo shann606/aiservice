@@ -4,11 +4,12 @@ spring:
   ai:
     openai:
       chat:
-        base-url: http://localhost:10001/engines/v1
+        base-url: http://model-runner.docker.internal/engines/v1
         model: ai/llama3.2:latest
         temperature: 0.2
         max-tokens: 200
-      api-key: ${xxxx}
+        max-retries: 2
+      api-key: xxxx
 server:
   port: 9090
 logging:
@@ -21,3 +22,7 @@ custom:
     endpoint: http://host.docker.internal:8081
   expense:
     endpoint: http://host.docker.internal:8082
+eureka:
+  client:
+    service-url:
+     defaultZone : http://host.docker.internal:8761/eureka
