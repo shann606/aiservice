@@ -14,6 +14,9 @@ public class AiConfig {
 	Resource chatBotPrompt;
 	@Value("classpath:prompttemplate/addexpense.pt")
 	Resource agentPrompt;
+	@Value("classpath:prompttemplate/expenseanalyser.pt")
+	Resource expenseAnalyse;
+  
 
 	@Bean(name = "chatBotClient")
 	ChatClient chatBotClient(ChatClient.Builder chatClient) {
@@ -27,6 +30,14 @@ public class AiConfig {
 	@Bean(name = "expenseAgentClient")
 	ChatClient expenseAgentClient(ChatClient.Builder chatClient) {
 		return chatClient.defaultSystem(agentPrompt)
+				.defaultAdvisors(new SimpleLoggerAdvisor())
+				.build();
+
+	}
+	
+	@Bean(name = "expenseAnalyseClient")
+	ChatClient expenseAnalyseClient(ChatClient.Builder chatClient) {
+		return chatClient.defaultSystem(expenseAnalyse)
 				.defaultAdvisors(new SimpleLoggerAdvisor())
 				.build();
 
